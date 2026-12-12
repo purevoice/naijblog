@@ -31,17 +31,17 @@
       <h2 class="section-label">Related reading</h2>
       <div class="related-grid">
         {{#each relatedPosts}}
-        <a class="mini-card" href="{{ url }}">
+        <div class="mini-card">
           {{#if featuredImage}}
           <span class="mini-media"><img src="{{ featuredImage }}" alt="" loading="lazy"></span>
           {{else}}
           <span class="mini-media mini-media--text" aria-hidden="true">{{ initial }}</span>
           {{/if}}
           <span class="mini-copy">
-            <span class="mini-title">{{ title }}</span>
+            <a class="mini-title" href="{{ url }}">{{ title }}</a>
             <span class="meta">{{ category }} · {{ dateFormatted }}</span>
           </span>
-        </a>
+        </div>
         {{/each}}
       </div>
     </section>
@@ -55,17 +55,17 @@
       <ul class="recent-list">
         {{#each recentPosts}}
         <li>
-          <a class="recent-link" href="{{ url }}">
+          <div class="recent-item">
             {{#if featuredImage}}
             <span class="recent-thumb"><img src="{{ featuredImage }}" alt=""></span>
             {{else}}
             <span class="recent-thumb recent-thumb--text">{{ initial }}</span>
             {{/if}}
             <span class="recent-copy">
-              <span class="recent-title">{{ title }}</span>
+              <a class="recent-title" href="{{ url }}">{{ title }}</a>
               <span class="recent-meta">{{ category }} · {{ dateFormatted }}</span>
             </span>
-          </a>
+          </div>
         </li>
         {{/each}}
       </ul>
