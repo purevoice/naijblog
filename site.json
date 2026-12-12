@@ -1,14 +1,12 @@
 {
-  "_readme": "Central config. Keys starting with _ are documentation and are ignored by build.js.",
+  "_readme": "Central config. Keys starting with _ are ignored by build.js.",
 
   "name": "The Standard",
   "tagline": "Notes & essays on building for the open web",
-  "author": "Your Name",
+  "author": "",
 
-  "_url": "Public origin of the deployed site — NO trailing slash. Drives canonical links, Open Graph tags and sitemap.xml. Must be correct before deploying.",
-  "url": "https://the-standard-example.netlify.app",
+  "url": "https://ndfblog.netlify.app",
 
-  "_nav": "Header navigation. Relative paths for internal pages, full URLs for external links. Order here = order on screen.",
   "nav": [
     { "label": "Front Page", "url": "/" },
     { "label": "Essays", "url": "/category/essays/" },
@@ -16,12 +14,8 @@
     { "label": "GitHub", "url": "https://github.com/your-username" }
   ],
 
-  "_footer": "Shown in the site footer. Copyright line, tagline, whatever you like.",
-  "footer": "© 2026 The Standard. Words stay words — no CMS in between.",
+  "footer": "© 2026 The Standard",
 
-  "_googleAnalyticsId": "GA4 measurement ID (G-XXXXXXXXXX). Leave empty to omit the analytics snippet entirely.",
   "googleAnalyticsId": "",
-
-  "_searchConsoleVerification": "The content value from Google Search Console's HTML meta tag. Leave empty to omit.",
   "searchConsoleVerification": ""
 }
