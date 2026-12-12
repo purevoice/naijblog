@@ -7,9 +7,8 @@
   <meta name="description" content="{{ pageDescription }}">
   <link rel="canonical" href="{{ canonical }}">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#F6F4EF">
+  <meta name="theme-color" content="#F7F7F5">
 
-  <!-- Open Graph / Twitter -->
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription }}">
@@ -25,20 +24,16 @@
   <meta property="article:published_time" content="{{ ogPublished }}">
   {{/if}}
 
-  <!-- Google Search Console verification (only when set in site.json) -->
   {{#if site.searchConsoleVerification}}
   <meta name="google-site-verification" content="{{ site.searchConsoleVerification }}">
   {{/if}}
 
-  <!-- Type: Fraunces (display) + Newsreader (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- The entire theme. Swap this one file to restyle the whole site. -->
   <link rel="stylesheet" href="/styles.css">
 
-  <!-- Google Analytics (only when set in site.json) -->
   {{#if site.googleAnalyticsId}}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.googleAnalyticsId }}"></script>
   <script>
@@ -51,7 +46,6 @@
 </head>
 <body>
 
-  <!-- CSS-only mobile menu: checkbox hack. Must precede .site-header in the DOM. -->
   <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
 
   <header class="site-header">
@@ -61,7 +55,6 @@
         <span class="brand-name">{{ site.name }}</span>
       </a>
 
-      <!-- Hamburger: visible on mobile, pinned to the RIGHT of the bar -->
       <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation menu">
         <span></span>
       </label>
@@ -78,11 +71,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-brand">
-        <img src="/images/logo.svg" alt="" width="22" height="22"> {{ site.name }}
-      </p>
-      <p class="footer-text">{{ site.footer }}</p>
-      <p class="footer-meta">Hand-built with build.js · no framework, no lock-in · {{ year }}</p>
+      <p class="footer-copyright">© {{ year }} {{ site.name }}</p>
     </div>
   </footer>
 
