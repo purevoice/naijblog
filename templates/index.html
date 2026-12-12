@@ -1,10 +1,3 @@
-<!-- Dateline -->
-<div class="dateline">
-  <span>{{ today }}</span>
-  <span class="dateline-tag">{{ site.tagline }}</span>
-</div>
-
-<!-- Lead story (newest post). Text-only lead when there is no featured image. -->
 <section class="lead-zone">
   {{#if leadPost}}
   <a class="lead-card{{#if leadPost.featuredImage}} lead-card--illustrated{{else}} lead-card--text{{/if}}" href="{{ leadPost.url }}">
@@ -29,10 +22,9 @@
   {{/if}}
 </section>
 
-<!-- Feed + auto-generated sidebar -->
 <div class="home-grid">
   <section class="feed" aria-label="Latest posts">
-    <h2 class="section-label">Latest writing</h2>
+    <h2 class="section-label">Latest Posts</h2>
 
     {{#each posts}}
     <article class="card{{#if featuredImage}} card--illustrated{{else}} card--text{{/if}}">
@@ -63,14 +55,23 @@
     {{#if recentPosts}}
     <section class="side-block">
       <h2 class="section-label">Recent posts</h2>
-      <ol class="recent-list">
+      <ul class="recent-list">
         {{#each recentPosts}}
         <li>
-          <a href="{{ url }}">{{ title }}</a>
-          <span class="meta">{{ dateFormatted }}</span>
+          <a class="recent-link" href="{{ url }}">
+            {{#if featuredImage}}
+            <span class="recent-thumb"><img src="{{ featuredImage }}" alt=""></span>
+            {{else}}
+            <span class="recent-thumb recent-thumb--text">{{ initial }}</span>
+            {{/if}}
+            <span class="recent-copy">
+              <span class="recent-title">{{ title }}</span>
+              <span class="recent-meta">{{ category }} · {{ dateFormatted }}</span>
+            </span>
+          </a>
         </li>
         {{/each}}
-      </ol>
+      </ul>
     </section>
     {{/if}}
 
@@ -85,13 +86,6 @@
         </li>
         {{/each}}
       </ul>
-    </section>
-    {{/if}}
-
-    {{#if site.tagline}}
-    <section class="side-block side-block--about">
-      <h2 class="section-label">About</h2>
-      <p class="about-blurb">{{ site.tagline }}{{#if site.author}} Written by {{ site.author }}.{{/if}}</p>
     </section>
     {{/if}}
   </aside>
