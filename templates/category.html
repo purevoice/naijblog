@@ -29,14 +29,23 @@
     {{#if recentPosts}}
     <section class="side-block">
       <h2 class="section-label">Recent posts</h2>
-      <ol class="recent-list">
+      <ul class="recent-list">
         {{#each recentPosts}}
         <li>
-          <a href="{{ url }}">{{ title }}</a>
-          <span class="meta">{{ dateFormatted }}</span>
+          <a class="recent-link" href="{{ url }}">
+            {{#if featuredImage}}
+            <span class="recent-thumb"><img src="{{ featuredImage }}" alt=""></span>
+            {{else}}
+            <span class="recent-thumb recent-thumb--text">{{ initial }}</span>
+            {{/if}}
+            <span class="recent-copy">
+              <span class="recent-title">{{ title }}</span>
+              <span class="recent-meta">{{ category }} · {{ dateFormatted }}</span>
+            </span>
+          </a>
         </li>
         {{/each}}
-      </ol>
+      </ul>
     </section>
     {{/if}}
 
@@ -51,13 +60,6 @@
         </li>
         {{/each}}
       </ul>
-    </section>
-    {{/if}}
-
-    {{#if site.tagline}}
-    <section class="side-block side-block--about">
-      <h2 class="section-label">About</h2>
-      <p class="about-blurb">{{ site.tagline }}{{#if site.author}} Written by {{ site.author }}.{{/if}}</p>
     </section>
     {{/if}}
   </aside>
