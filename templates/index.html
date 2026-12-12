@@ -1,6 +1,6 @@
 <section class="lead-zone">
   {{#if leadPost}}
-  <a class="lead-card{{#if leadPost.featuredImage}} lead-card--illustrated{{else}} lead-card--text{{/if}}" href="{{ leadPost.url }}">
+  <article class="lead-card{{#if leadPost.featuredImage}} lead-card--illustrated{{else}} lead-card--text{{/if}}">
     {{#if leadPost.featuredImage}}
     <figure class="lead-media">
       <img src="{{ leadPost.featuredImage }}" alt="">
@@ -8,11 +8,11 @@
     {{/if}}
     <div class="lead-body">
       <p class="kicker">{{ leadPost.category }}<span class="kicker-sep">·</span><span class="kicker-date">{{ leadPost.dateFormatted }}</span></p>
-      <h1 class="lead-title">{{ leadPost.title }}</h1>
+      <h1 class="lead-title"><a href="{{ leadPost.url }}">{{ leadPost.title }}</a></h1>
       <p class="lead-excerpt">{{ leadPost.excerpt }}</p>
       <p class="meta read-link">{{ leadPost.readTime }} min read <span class="arrow" aria-hidden="true">→</span></p>
     </div>
-  </a>
+  </article>
   {{else}}
   <div class="empty-state">
     <p class="kicker">The presses are idle</p>
@@ -58,17 +58,17 @@
       <ul class="recent-list">
         {{#each recentPosts}}
         <li>
-          <a class="recent-link" href="{{ url }}">
+          <div class="recent-item">
             {{#if featuredImage}}
             <span class="recent-thumb"><img src="{{ featuredImage }}" alt=""></span>
             {{else}}
             <span class="recent-thumb recent-thumb--text">{{ initial }}</span>
             {{/if}}
             <span class="recent-copy">
-              <span class="recent-title">{{ title }}</span>
+              <a class="recent-title" href="{{ url }}">{{ title }}</a>
               <span class="recent-meta">{{ category }} · {{ dateFormatted }}</span>
             </span>
-          </a>
+          </div>
         </li>
         {{/each}}
       </ul>
