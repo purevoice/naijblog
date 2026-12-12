@@ -1,0 +1,17 @@
+{
+  "name": "standard-editorial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-lock-in static blog: Markdown in, fully-owned HTML out. Two dependencies, one script.",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^12.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
