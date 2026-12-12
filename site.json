@@ -1,8 +1,8 @@
 {
   "_readme": "Central config. Keys starting with _ are ignored by build.js.",
 
-  "name": "The Standard",
-  "tagline": "Notes & essays on building for the open web",
+  "name": "Naijadailyfeed",
+  "tagline": "",
   "author": "",
 
   "url": "https://www.naijadailyfeed.com/",
@@ -11,10 +11,10 @@
     { "label": "Front Page", "url": "/" },
     { "label": "Essays", "url": "/category/essays/" },
     { "label": "Notes", "url": "/category/notes/" },
-    { "label": "GitHub", "url": "https://github.com/your-username" }
+    { "label": "", "url": "" }
   ],
 
-  "footer": "© 2026 The Standard",
+  "footer": "© 2026 Naijadailyfeed",
 
   "googleAnalyticsId": "",
   "searchConsoleVerification": ""
