@@ -1,0 +1,98 @@
+<!-- Dateline -->
+<div class="dateline">
+  <span>{{ today }}</span>
+  <span class="dateline-tag">{{ site.tagline }}</span>
+</div>
+
+<!-- Lead story (newest post). Text-only lead when there is no featured image. -->
+<section class="lead-zone">
+  {{#if leadPost}}
+  <a class="lead-card{{#if leadPost.featuredImage}} lead-card--illustrated{{else}} lead-card--text{{/if}}" href="{{ leadPost.url }}">
+    {{#if leadPost.featuredImage}}
+    <figure class="lead-media">
+      <img src="{{ leadPost.featuredImage }}" alt="">
+    </figure>
+    {{/if}}
+    <div class="lead-body">
+      <p class="kicker">{{ leadPost.category }}<span class="kicker-sep">·</span><span class="kicker-date">{{ leadPost.dateFormatted }}</span></p>
+      <h1 class="lead-title">{{ leadPost.title }}</h1>
+      <p class="lead-excerpt">{{ leadPost.excerpt }}</p>
+      <p class="meta read-link">{{ leadPost.readTime }} min read <span class="arrow" aria-hidden="true">→</span></p>
+    </div>
+  </a>
+  {{else}}
+  <div class="empty-state">
+    <p class="kicker">The presses are idle</p>
+    <h1 class="archive-title">Nothing published yet</h1>
+    <p>Drop a <code>.md</code> file into <code>content/blog/</code> and run <code>node build.js</code>.</p>
+  </div>
+  {{/if}}
+</section>
+
+<!-- Feed + auto-generated sidebar -->
+<div class="home-grid">
+  <section class="feed" aria-label="Latest posts">
+    <h2 class="section-label">Latest writing</h2>
+
+    {{#each posts}}
+    <article class="card{{#if featuredImage}} card--illustrated{{else}} card--text{{/if}}">
+      {{#if featuredImage}}
+      <a class="card-media" href="{{ url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ featuredImage }}" alt="" loading="lazy">
+      </a>
+      {{/if}}
+      <div class="card-body">
+        <p class="kicker">
+          <a href="{{ categoryUrl }}">{{ category }}</a><span class="kicker-sep">·</span><span class="kicker-date">{{ dateFormatted }}</span>
+        </p>
+        <h3 class="card-title"><a class="title-link" href="{{ url }}">{{ title }}</a></h3>
+        <p class="card-excerpt">{{ excerpt }}</p>
+        <p class="meta">{{ readTime }} min read</p>
+      </div>
+    </article>
+    {{/each}}
+
+    {{#unless posts}}
+      {{#if leadPost}}
+      <p class="empty-note">That's the whole archive so far — check back soon.</p>
+      {{/if}}
+    {{/unless}}
+  </section>
+
+  <aside class="sidebar" aria-label="Site index">
+    {{#if recentPosts}}
+    <section class="side-block">
+      <h2 class="section-label">Recent posts</h2>
+      <ol class="recent-list">
+        {{#each recentPosts}}
+        <li>
+          <a href="{{ url }}">{{ title }}</a>
+          <span class="meta">{{ dateFormatted }}</span>
+        </li>
+        {{/each}}
+      </ol>
+    </section>
+    {{/if}}
+
+    {{#if categories}}
+    <section class="side-block">
+      <h2 class="section-label">Categories</h2>
+      <ul class="category-list">
+        {{#each categories}}
+        <li>
+          <a href="{{ url }}">{{ name }}</a>
+          <span class="cat-count">{{ count }}</span>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+
+    {{#if site.tagline}}
+    <section class="side-block side-block--about">
+      <h2 class="section-label">About</h2>
+      <p class="about-blurb">{{ site.tagline }}{{#if site.author}} Written by {{ site.author }}.{{/if}}</p>
+    </section>
+    {{/if}}
+  </aside>
+</div>

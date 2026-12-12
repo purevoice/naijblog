@@ -1,0 +1,49 @@
+<article class="post">
+  <header class="post-header">
+    <p class="kicker"><a href="{{ post.categoryUrl }}">{{ post.category }}</a></p>
+    <h1 class="post-title">{{ post.title }}</h1>
+    <p class="meta post-byline">
+      {{#if site.author}}<span>By {{ site.author }}</span><span class="kicker-sep">·</span>{{/if}}
+      <time datetime="{{ post.dateISO }}">{{ post.dateFormatted }}</time>
+      <span class="kicker-sep">·</span><span>{{ post.readTime }} min read</span>
+    </p>
+  </header>
+
+  {{#if post.featuredImage}}
+  <figure class="post-hero">
+    <img src="{{ post.featuredImage }}" alt="{{ post.title }}">
+  </figure>
+  {{/if}}
+
+  <div class="prose">
+{{ post.content }}
+  </div>
+
+  <footer class="post-footer">
+    <p>Filed under <a href="{{ post.categoryUrl }}">{{ post.category }}</a></p>
+    <p><a href="/">← Back to the front page</a></p>
+  </footer>
+</article>
+
+<!-- Related: same category first, then latest. Compact mini-cards;
+     imageless posts get a typographic monogram tile instead of a broken thumb. -->
+{{#if relatedPosts}}
+<section class="related" aria-label="Related posts">
+  <h2 class="section-label">Related reading</h2>
+  <div class="related-grid">
+    {{#each relatedPosts}}
+    <a class="mini-card" href="{{ url }}">
+      {{#if featuredImage}}
+      <span class="mini-media"><img src="{{ featuredImage }}" alt="" loading="lazy"></span>
+      {{else}}
+      <span class="mini-media mini-media--text" aria-hidden="true">{{ initial }}</span>
+      {{/if}}
+      <span class="mini-copy">
+        <span class="mini-title">{{ title }}</span>
+        <span class="meta">{{ category }} · {{ dateFormatted }}</span>
+      </span>
+    </a>
+    {{/each}}
+  </div>
+</section>
+{{/if}}

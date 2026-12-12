@@ -1,0 +1,64 @@
+<header class="archive-header">
+  <p class="kicker">Category</p>
+  <h1 class="archive-title">{{ category.name }}</h1>
+  <p class="meta">{{ category.countLabel }}, newest first</p>
+</header>
+
+<div class="home-grid">
+  <section class="feed" aria-label="Posts in {{ category.name }}">
+    {{#each posts}}
+    <article class="card{{#if featuredImage}} card--illustrated{{else}} card--text{{/if}}">
+      {{#if featuredImage}}
+      <a class="card-media" href="{{ url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ featuredImage }}" alt="" loading="lazy">
+      </a>
+      {{/if}}
+      <div class="card-body">
+        <p class="kicker">
+          <a href="{{ categoryUrl }}">{{ category }}</a><span class="kicker-sep">·</span><span class="kicker-date">{{ dateFormatted }}</span>
+        </p>
+        <h3 class="card-title"><a class="title-link" href="{{ url }}">{{ title }}</a></h3>
+        <p class="card-excerpt">{{ excerpt }}</p>
+        <p class="meta">{{ readTime }} min read</p>
+      </div>
+    </article>
+    {{/each}}
+  </section>
+
+  <aside class="sidebar" aria-label="Site index">
+    {{#if recentPosts}}
+    <section class="side-block">
+      <h2 class="section-label">Recent posts</h2>
+      <ol class="recent-list">
+        {{#each recentPosts}}
+        <li>
+          <a href="{{ url }}">{{ title }}</a>
+          <span class="meta">{{ dateFormatted }}</span>
+        </li>
+        {{/each}}
+      </ol>
+    </section>
+    {{/if}}
+
+    {{#if categories}}
+    <section class="side-block">
+      <h2 class="section-label">Categories</h2>
+      <ul class="category-list">
+        {{#each categories}}
+        <li>
+          <a href="{{ url }}">{{ name }}</a>
+          <span class="cat-count">{{ count }}</span>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+
+    {{#if site.tagline}}
+    <section class="side-block side-block--about">
+      <h2 class="section-label">About</h2>
+      <p class="about-blurb">{{ site.tagline }}{{#if site.author}} Written by {{ site.author }}.{{/if}}</p>
+    </section>
+    {{/if}}
+  </aside>
+</div>
