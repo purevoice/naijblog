@@ -32,17 +32,17 @@
       <ul class="recent-list">
         {{#each recentPosts}}
         <li>
-          <a class="recent-link" href="{{ url }}">
+          <div class="recent-item">
             {{#if featuredImage}}
             <span class="recent-thumb"><img src="{{ featuredImage }}" alt=""></span>
             {{else}}
             <span class="recent-thumb recent-thumb--text">{{ initial }}</span>
             {{/if}}
             <span class="recent-copy">
-              <span class="recent-title">{{ title }}</span>
+              <a class="recent-title" href="{{ url }}">{{ title }}</a>
               <span class="recent-meta">{{ category }} · {{ dateFormatted }}</span>
             </span>
-          </a>
+          </div>
         </li>
         {{/each}}
       </ul>
